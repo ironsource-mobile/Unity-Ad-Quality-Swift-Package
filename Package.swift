@@ -20,6 +20,9 @@ let package = Package(
         name: "AdQualityPrivacy",
         path: "Sources/AdQualityPrivacy",
         resources: [.process("PrivacyInfo.xcprivacy")]
+        // SwiftPM rejects unsafeFlags in versioned dependencies: add -ObjC to your target's Other Linker Flags.
+        // Objective-C-only targets also need one Swift file, for the Swift runtime libraries.
+        // linkerSettings: [.unsafeFlags(["-ObjC"])]
       )
     ]
 )
